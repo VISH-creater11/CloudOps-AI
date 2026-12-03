@@ -115,3 +115,5 @@ Cloud Run Service: cloudops-ai
 - Perform end-to-end testing
 - Finalize deployment documentation
 
+
+GitHub CI/CD trigger configured.
