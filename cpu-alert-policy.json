@@ -1,0 +1,22 @@
+{
+  "displayName": "CloudOps AI - High CPU Utilization",
+  "combiner": "OR",
+  "conditions": [
+    {
+      "displayName": "VM CPU utilization above 70%",
+      "conditionThreshold": {
+        "filter": "resource.type = \"gce_instance\" AND metric.type = \"compute.googleapis.com/instance/cpu/utilization\" AND resource.labels.instance_id = \"8158659602957885782\"",
+        "comparison": "COMPARISON_GT",
+        "thresholdValue": 0.7,
+        "duration": "300s",
+        "aggregations": [
+          {
+            "alignmentPeriod": "300s",
+            "perSeriesAligner": "ALIGN_MEAN"
+          }
+        ]
+      }
+    }
+  ],
+  "enabled": true
+}

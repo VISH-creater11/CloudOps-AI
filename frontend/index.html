@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CloudOps AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#/"><span class="logo"></span>CloudOps AI</a>
+  <nav>
+    <a href="#/" data-nav="dash">Dashboard</a>
+    <a href="#/incidents" data-nav="incidents">Incidents</a>
+    <a href="#/monitoring" data-nav="monitoring">Monitoring</a>
+  </nav>
+  <div class="top-right">
+    <span id="health" class="health" role="status"><i></i><b>Checking backend…</b></span>
+    <button class="btn primary" id="newBtn">Report incident</button>
+  </div>
+</header>
+<main id="view" tabindex="-1"></main>
+
+<dialog id="dlg">
+  <form id="form" method="dialog">
+    <h2>Report an incident</h2>
+    <label>Service name<input name="service_name" required placeholder="cloudops-api"></label>
+    <label>Error type<input name="error_type" required placeholder="CPU_ANOMALY"></label>
+    <label>Error message<textarea name="message" required rows="3" placeholder="CPU utilization exceeded the critical threshold"></textarea></label>
+    <label>HTTP status<input name="http_status" type="number" min="100" max="599" value="500"></label>
+    <p class="hint">The backend saves the incident, classifies severity, then asks Gemini for a root-cause analysis. Analysis can take a few seconds.</p>
+    <div class="row-end">
+      <button type="button" class="btn" id="cancel">Cancel</button>
+      <button type="submit" class="btn primary" id="submit">Submit incident</button>
+    </div>
+  </form>
+</dialog>
+<div id="toasts" aria-live="polite"></div>
+<script src="/static/app.js"></script>
+</body>
+</html>

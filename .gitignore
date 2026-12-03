@@ -1,0 +1,45 @@
+.env
+.env.*
+!.env.example
+__pycache__/
+*.pyc
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+terraform/backup/
+CloudOps_AI_Source_Backup.zip
+CloudOps_AI_Incident_Data.json
+.venv/
+venv/
+node_modules/
+
+# Dependencies and generated files
+**/node_modules/
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Terraform state and backups
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+terraform/backup/
+
+# Credentials and secrets
+.env
+.env.*
+!.env.example
+*credentials*
+*service-account*.json
+
+# Local backups
+CloudOps_AI_Source_Backup.zip
+CloudOps_AI_Incident_Data.json
+
+# Old code backups
+*.backup
+*.before_*
+*.bak
